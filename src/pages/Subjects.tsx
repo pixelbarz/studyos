@@ -32,9 +32,9 @@ export function Subjects() {
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-slate-400">{subjects.length} matéria{subjects.length === 1 ? '' : 's'} cadastrada{subjects.length === 1 ? '' : 's'}</p>
-        <Button onClick={openNew} size="sm">
+        <Button onClick={openNew} size="sm" className="w-full sm:w-auto">
           <Plus size={16} />
           Nova matéria
         </Button>

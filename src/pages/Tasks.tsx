@@ -74,19 +74,19 @@ export function Tasks() {
             className="pl-9"
           />
         </div>
-        <Button onClick={openNew} size="sm">
+        <Button onClick={openNew} size="sm" className="w-full sm:w-auto">
           <Plus size={16} />
           Nova tarefa
         </Button>
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 overflow-x-auto">
           {FILTERS.map((f) => (
             <button
               key={f.value}
               onClick={() => setFilter(f.value)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+              className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition whitespace-nowrap ${
                 filter === f.value
                   ? 'bg-indigo-500 text-white'
                   : 'bg-slate-800/60 text-slate-400 hover:bg-slate-800'

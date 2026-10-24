@@ -22,6 +22,7 @@ interface PomodoroContextValue extends PomodoroState {
   reset: () => void;
   skip: () => void;
   setSubjectId: (id: string | null) => void;
+  setMode: (mode: PomodoroState['mode']) => void;
   progressPercent: number;
 }
 
@@ -144,11 +145,47 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
 
   const skip = useCallback(() => {
     setState((prev) => {
-      const nextMode: PomodoroState['mode'] = prev.mode === 'foco' ? 'pausaCurta' : 'foco';
-      const total = durationFor(nextMode);
+      if (prev.mode === 'foco') {
+        const nextSessionsCompleted = prev.sessionsCompleted + 1;
+        const isLongBreakDue =
+          nextSessionsCompleted % settings.pomodoroLongBreakInterval === 0;
+        const nextMode: PomodoroState['mode'] = isLongBreakDue ? 'pausaLonga' : 'pausaCurta';
+        const nextTotal = durationFor(nextMode);
+        void finishSession(prev.mode, prev.subjectId);
+        return {
+          ...prev,
+          mode: nextMode,
+          isRunning: false,
+          secondsLeft: nextTotal,
+          totalSeconds: nextTotal,
+          sessionsCompleted: nextSessionsCompleted,
+          startedAtEpoch: null,
+        };
+      }
+      const nextMode: PomodoroState['mode'] = 'foco';
+      const nextTotal = durationFor(nextMode);
+      void finishSession(prev.mode, prev.subjectId);
       return {
         ...prev,
         mode: nextMode,
+        isRunning: false,
+        secondsLeft: nextTotal,
+        totalSeconds: nextTotal,
+        startedAtEpoch: null,
+      };
+    });
+  }, [durationFor, settings.pomodoroLongBreakInterval, finishSession]);
+
+  const setSubjectId = useCallback((id: string | null) => {
+    setState((prev) => ({ ...prev, subjectId: id }));
+  }, []);
+
+  const setMode = useCallback((mode: PomodoroState['mode']) => {
+    setState((prev) => {
+      const total = durationFor(mode);
+      return {
+        ...prev,
+        mode,
         isRunning: false,
         secondsLeft: total,
         totalSeconds: total,
@@ -156,10 +193,6 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
       };
     });
   }, [durationFor]);
-
-  const setSubjectId = useCallback((id: string | null) => {
-    setState((prev) => ({ ...prev, subjectId: id }));
-  }, []);
 
   const selectedSubjectName = useMemo(
     () => subjects.find((s) => s.id === state.subjectId)?.name ?? null,
@@ -172,8 +205,8 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
   }, [state.secondsLeft, state.totalSeconds]);
 
   const value = useMemo<PomodoroContextValue>(
-    () => ({ ...state, selectedSubjectName, start, pause, reset, skip, setSubjectId, progressPercent }),
-    [state, selectedSubjectName, start, pause, reset, skip, setSubjectId, progressPercent]
+    () => ({ ...state, selectedSubjectName, start, pause, reset, skip, setSubjectId, setMode, progressPercent }),
+    [state, selectedSubjectName, start, pause, reset, skip, setSubjectId, setMode, progressPercent]
   );
 
   return <PomodoroContext.Provider value={value}>{children}</PomodoroContext.Provider>;

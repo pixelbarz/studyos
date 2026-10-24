@@ -47,17 +47,17 @@ export function Planner() {
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2">
           <Button variant="ghost" size="sm" onClick={() => setReferenceDate((d) => addDays(d, -7))} aria-label="Semana anterior">
             <ChevronLeft size={16} />
           </Button>
-          <span className="text-sm font-medium text-slate-300">{weekRangeLabel}</span>
+          <span className="text-sm font-medium text-slate-300 text-center">{weekRangeLabel}</span>
           <Button variant="ghost" size="sm" onClick={() => setReferenceDate((d) => addDays(d, 7))} aria-label="Próxima semana">
             <ChevronRight size={16} />
           </Button>
         </div>
-        <Button variant="secondary" size="sm" onClick={() => setReferenceDate(new Date())}>
+        <Button variant="secondary" size="sm" onClick={() => setReferenceDate(new Date())} className="self-start sm:self-auto">
           Hoje
         </Button>
       </div>

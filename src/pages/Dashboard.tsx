@@ -81,7 +81,7 @@ export function Dashboard() {
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-sm font-semibold text-slate-200">Estudo nos últimos 7 dias</h2>
           </div>
-          <div className="h-56">
+          <div className="h-48 w-full sm:h-56">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData} margin={{ left: -20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />

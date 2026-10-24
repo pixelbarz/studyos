@@ -37,6 +37,7 @@ export function Pomodoro() {
     reset,
     skip,
     setSubjectId,
+    setMode,
   } = usePomodoro();
 
   const color = MODE_COLORS[mode];
@@ -45,22 +46,25 @@ export function Pomodoro() {
   const dashOffset = circumference - (progressPercent / 100) * circumference;
 
   return (
-    <div className="flex flex-col items-center gap-8 py-4">
+    <div className="flex flex-col items-center gap-6 py-2 sm:gap-8 sm:py-4">
       <div className="flex items-center gap-2">
         {(['foco', 'pausaCurta', 'pausaLonga'] as const).map((m) => (
-          <span
+          <button
             key={m}
+            type="button"
+            onClick={() => setMode(m)}
             className={`rounded-full px-3 py-1 text-xs font-medium transition ${
-              mode === m ? 'text-white' : 'text-slate-500'
+              mode === m ? 'text-white' : 'text-slate-400 hover:text-slate-200'
             }`}
             style={{ backgroundColor: mode === m ? MODE_COLORS[m] : 'transparent' }}
+            title="Trocar modo"
           >
             {MODE_LABELS[m]}
-          </span>
+          </button>
         ))}
       </div>
 
-      <div className="relative flex h-72 w-72 items-center justify-center sm:h-80 sm:w-80">
+      <div className="relative flex h-64 w-64 items-center justify-center sm:h-72 sm:w-72 lg:h-80 lg:w-80">
         <svg viewBox="0 0 260 260" className="h-full w-full -rotate-90">
           <circle cx="130" cy="130" r={radius} fill="none" stroke="#1e293b" strokeWidth="10" />
           <circle
@@ -77,27 +81,27 @@ export function Pomodoro() {
           />
         </svg>
         <div className="absolute flex flex-col items-center gap-1">
-          <span className="text-5xl font-semibold tabular-nums text-slate-100 sm:text-6xl">
+          <span className="text-4xl font-semibold tabular-nums text-slate-100 sm:text-5xl lg:text-6xl">
             {formatTime(secondsLeft)}
           </span>
           <span className="text-xs text-slate-500">Sessão {sessionsCompleted + 1}</span>
         </div>
       </div>
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2 sm:gap-3">
         <Button variant="secondary" size="lg" onClick={reset} aria-label="Reiniciar">
-          <RotateCcw size={20} />
+          <RotateCcw size={18} className="sm:w-5 sm:h-5" />
         </Button>
         <Button
           size="lg"
-          className="h-16 w-16 rounded-full !p-0"
+          className="h-14 w-14 rounded-full !p-0 sm:h-16 sm:w-16"
           onClick={isRunning ? pause : start}
           aria-label={isRunning ? 'Pausar' : 'Iniciar'}
         >
-          {isRunning ? <Pause size={24} /> : <Play size={24} className="ml-0.5" />}
+          {isRunning ? <Pause size={22} className="sm:w-6 sm:h-6" /> : <Play size={22} className="ml-0.5 sm:w-6 sm:h-6" />}
         </Button>
         <Button variant="secondary" size="lg" onClick={skip} aria-label="Pular sessão">
-          <SkipForward size={20} />
+          <SkipForward size={18} className="sm:w-5 sm:h-5" />
         </Button>
       </div>
 
