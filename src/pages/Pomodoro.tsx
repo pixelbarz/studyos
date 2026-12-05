@@ -12,9 +12,9 @@ const MODE_LABELS = {
 };
 
 const MODE_COLORS = {
-  foco: '#818cf8',
-  pausaCurta: '#34d399',
-  pausaLonga: '#38bdf8',
+  foco: '#63856f',
+  pausaCurta: '#738d72',
+  pausaLonga: '#839a91',
 };
 
 function formatTime(totalSeconds: number): string {
@@ -66,7 +66,7 @@ export function Pomodoro() {
 
       <div className="relative flex h-64 w-64 items-center justify-center sm:h-72 sm:w-72 lg:h-80 lg:w-80">
         <svg viewBox="0 0 260 260" className="h-full w-full -rotate-90">
-          <circle cx="130" cy="130" r={radius} fill="none" stroke="#1e293b" strokeWidth="10" />
+          <circle cx="130" cy="130" r={radius} fill="none" stroke="var(--chart-grid)" strokeWidth="10" />
           <circle
             cx="130"
             cy="130"

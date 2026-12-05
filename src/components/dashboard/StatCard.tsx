@@ -9,13 +9,13 @@ interface StatCardProps {
   hint?: string;
 }
 
-export function StatCard({ icon: Icon, label, value, accent, hint }: StatCardProps) {
+export function StatCard({ icon: Icon, label, value, hint }: StatCardProps) {
   return (
-    <Card hoverable className="flex flex-col gap-3">
+    <Card className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
         <div
           className="flex h-9 w-9 items-center justify-center rounded-xl"
-          style={{ backgroundColor: `${accent}1a`, color: accent }}
+          style={{ backgroundColor: 'var(--stat-icon-bg)', color: 'var(--stat-icon-color)' }}
         >
           <Icon size={18} />
         </div>

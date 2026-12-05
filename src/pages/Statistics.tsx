@@ -112,8 +112,8 @@ export function Statistics() {
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <StatCard icon={Flame} label="Sequência atual" value={`${currentStreak}d`} accent="#fb923c" />
         <StatCard icon={Flame} label="Maior sequência" value={`${longestStreak}d`} accent="#f472b6" />
-        <StatCard icon={CheckCircle2} label="Tarefas concluídas" value={String(completedTasks)} accent="#34d399" />
-        <StatCard icon={ListTodo} label="Tarefas pendentes" value={String(pendingTasks)} accent="#818cf8" />
+        <StatCard icon={CheckCircle2} label="Tarefas concluídas" value={String(completedTasks)} accent="#738d72" />
+        <StatCard icon={ListTodo} label="Tarefas pendentes" value={String(pendingTasks)} accent="#63856f" />
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
@@ -122,15 +122,15 @@ export function Statistics() {
           <div className="h-56">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={dailyChartData} margin={{ left: -20 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
-                <XAxis dataKey="label" stroke="#64748b" fontSize={12} tickLine={false} axisLine={false} />
-                <YAxis stroke="#64748b" fontSize={12} tickLine={false} axisLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
+                <XAxis dataKey="label" stroke="var(--chart-text)" fontSize={12} tickLine={false} axisLine={false} />
+                <YAxis stroke="var(--chart-text)" fontSize={12} tickLine={false} axisLine={false} />
                 <Tooltip
-                  contentStyle={{ background: '#0f172a', border: '1px solid #1e293b', borderRadius: 12, fontSize: 12 }}
+                  contentStyle={{ background: 'var(--chart-surface)', color: 'var(--color-slate-200)', border: '1px solid var(--chart-grid)', borderRadius: 12, fontSize: 12 }}
                   formatter={(value) => [minutesToLabel(Number(value)), 'Estudado']}
-                  cursor={{ fill: '#1e293b55' }}
+                  cursor={{ fill: 'var(--chart-hover)' }}
                 />
-                <Bar dataKey="minutes" fill="#818cf8" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="minutes" fill="#63856f" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -152,10 +152,10 @@ export function Statistics() {
                     ))}
                   </Pie>
                   <Tooltip
-                    contentStyle={{ background: '#0f172a', border: '1px solid #1e293b', borderRadius: 12, fontSize: 12 }}
+                    contentStyle={{ background: 'var(--chart-surface)', color: 'var(--color-slate-200)', border: '1px solid var(--chart-grid)', borderRadius: 12, fontSize: 12 }}
                     formatter={(value) => minutesToLabel(Number(value))}
                   />
-                  <Legend wrapperStyle={{ fontSize: 12, color: '#94a3b8' }} />
+                  <Legend wrapperStyle={{ fontSize: 12, color: 'var(--chart-text)' }} />
                 </PieChart>
               </ResponsiveContainer>
             </div>
@@ -168,14 +168,14 @@ export function Statistics() {
         <div className="h-56">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={weeklyEvolutionData} margin={{ left: -20 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
-              <XAxis dataKey="label" stroke="#64748b" fontSize={12} tickLine={false} axisLine={false} />
-              <YAxis stroke="#64748b" fontSize={12} tickLine={false} axisLine={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
+              <XAxis dataKey="label" stroke="var(--chart-text)" fontSize={12} tickLine={false} axisLine={false} />
+              <YAxis stroke="var(--chart-text)" fontSize={12} tickLine={false} axisLine={false} />
               <Tooltip
-                contentStyle={{ background: '#0f172a', border: '1px solid #1e293b', borderRadius: 12, fontSize: 12 }}
+                contentStyle={{ background: 'var(--chart-surface)', color: 'var(--color-slate-200)', border: '1px solid var(--chart-grid)', borderRadius: 12, fontSize: 12 }}
                 formatter={(value) => [minutesToLabel(Number(value)), 'Estudado']}
               />
-              <Line type="monotone" dataKey="minutes" stroke="#38bdf8" strokeWidth={2.5} dot={{ r: 3, fill: '#38bdf8' }} />
+              <Line type="monotone" dataKey="minutes" stroke="#839a91" strokeWidth={2.5} dot={{ r: 3, fill: '#839a91' }} />
             </LineChart>
           </ResponsiveContainer>
         </div>

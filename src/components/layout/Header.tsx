@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Menu, Plus } from 'lucide-react';
 import { useAppData } from '../../contexts/AppDataContext';
 import { formatFriendlyDate } from '../../utils/date';
@@ -16,12 +17,14 @@ function getGreeting(): string {
 
 export function Header() {
   const { settings } = useAppData();
+  const { pathname } = useLocation();
+  const titles: Record<string, string> = { "/planner": "Planner", "/tarefas": "Tarefas", "/materias": "Matérias", "/pomodoro": "Pomodoro", "/estatisticas": "Estatísticas", "/configuracoes": "Configurações" };
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [taskModalOpen, setTaskModalOpen] = useState(false);
 
   return (
     <>
-      <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-slate-800/80 bg-slate-950/80 px-4 py-4 backdrop-blur-md sm:px-6">
+      <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-slate-800/80 bg-slate-950 px-4 py-4 sm:px-6 md:px-8 lg:px-10">
         <div className="flex items-center gap-3">
           <button
             onClick={() => setDrawerOpen(true)}
@@ -32,13 +35,13 @@ export function Header() {
           </button>
           <div>
             <h1 className="text-base font-semibold text-slate-100 sm:text-lg">
-              {getGreeting()}, {settings.userName}
+              {pathname === '/' ? `${getGreeting()}, ${settings.userName}` : titles[pathname]}
             </h1>
             <p className="text-xs capitalize text-slate-500">{formatFriendlyDate(new Date())}</p>
           </div>
         </div>
 
-        <Button size="sm" onClick={() => setTaskModalOpen(true)} className="shrink-0">
+        <Button size="sm" onClick={() => setTaskModalOpen(true)} className="shrink-0" aria-label="Nova tarefa">
           <Plus size={16} />
           <span className="hidden sm:inline">Nova tarefa</span>
         </Button>

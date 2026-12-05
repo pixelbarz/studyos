@@ -67,13 +67,13 @@ export function Dashboard() {
 
   return (
     <div className="flex flex-col gap-6">
-      <p className="text-sm text-slate-400">Vamos manter o foco hoje?</p>
+      <p className="text-sm text-slate-400">Seu espaço de estudos, organizado para hoje.</p>
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        <StatCard icon={ListTodo} label="Tarefas pendentes" value={String(pendingCount)} accent="#818cf8" />
-        <StatCard icon={Clock3} label="Estudadas esta semana" value={minutesToLabel(weekMinutes)} accent="#38bdf8" />
+        <StatCard icon={ListTodo} label="Tarefas pendentes" value={String(pendingCount)} accent="#63856f" />
+        <StatCard icon={Clock3} label="Estudadas esta semana" value={minutesToLabel(weekMinutes)} accent="#839a91" />
         <StatCard icon={Flame} label="Sequência atual" value={`${currentStreak} dia${currentStreak === 1 ? '' : 's'}`} accent="#fb923c" />
-        <StatCard icon={TrendingUp} label="Progresso geral" value={`${overallProgress}%`} accent="#34d399" />
+        <StatCard icon={TrendingUp} label="Progresso geral" value={`${overallProgress}%`} accent="#738d72" />
       </div>
 
       <div className="grid gap-4 lg:grid-cols-3">
@@ -84,16 +84,16 @@ export function Dashboard() {
           <div className="h-48 w-full sm:h-56">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData} margin={{ left: -20 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
-                <XAxis dataKey="label" stroke="#64748b" fontSize={12} tickLine={false} axisLine={false} />
-                <YAxis stroke="#64748b" fontSize={12} tickLine={false} axisLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
+                <XAxis dataKey="label" stroke="var(--chart-text)" fontSize={12} tickLine={false} axisLine={false} />
+                <YAxis stroke="var(--chart-text)" fontSize={12} tickLine={false} axisLine={false} />
                 <Tooltip
-                  cursor={{ fill: '#1e293b55' }}
-                  contentStyle={{ background: '#0f172a', border: '1px solid #1e293b', borderRadius: 12, fontSize: 12 }}
-                  labelStyle={{ color: '#e2e8f0' }}
+                  cursor={{ fill: 'var(--chart-hover)' }}
+                  contentStyle={{ background: 'var(--chart-surface)', color: 'var(--color-slate-200)', border: '1px solid var(--chart-grid)', borderRadius: 12, fontSize: 12 }}
+                  labelStyle={{ color: 'var(--color-slate-200)' }}
                   formatter={(value) => [minutesToLabel(Number(value)), 'Estudado']}
                 />
-                <Bar dataKey="minutes" fill="#818cf8" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="minutes" fill="#63856f" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

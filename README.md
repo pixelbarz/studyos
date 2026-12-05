@@ -1,4 +1,4 @@
-# StudyOS — Planner de Estudos Offline-First
+# StudyOS — Planner de Estudos Offline-First OpenSource!! :D
 
 Painel pessoal de estudos: dashboard, planner semanal, tarefas, matérias, pomodoro,
 estatísticas e metas. Tudo roda no navegador, sem login e sem backend — os dados ficam

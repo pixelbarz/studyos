@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Download, Upload, Trash2, AlertTriangle } from 'lucide-react';
+import { Download, Upload, Trash2, AlertTriangle, Sun, Moon } from 'lucide-react';
 import { useAppData } from '../contexts/AppDataContext';
 import { useToast } from '../contexts/ToastContext';
 import { Card } from '../components/ui/Card';
@@ -56,6 +56,20 @@ export function Settings() {
 
   return (
     <div className="flex flex-col gap-5">
+      <Card className="flex flex-col gap-4">
+        <div>
+          <h2 className="text-sm font-semibold text-slate-200">Aparência</h2>
+          <p className="mt-1 text-xs text-slate-500">Escolha o tema mais confortável para estudar.</p>
+        </div>
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Tema da interface">
+          <Button variant={settings.theme === 'light' ? 'primary' : 'secondary'} size="sm" aria-pressed={settings.theme === 'light'} onClick={() => saveSettings({ theme: 'light' })}>
+            <Sun size={16} /> Claro
+          </Button>
+          <Button variant={settings.theme === 'dark' ? 'primary' : 'secondary'} size="sm" aria-pressed={settings.theme === 'dark'} onClick={() => saveSettings({ theme: 'dark' })}>
+            <Moon size={16} /> Escuro
+          </Button>
+        </div>
+      </Card>
       <Card className="flex flex-col gap-4">
         <h2 className="text-sm font-semibold text-slate-200">Perfil</h2>
         <Input

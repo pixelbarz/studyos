@@ -1,7 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { Task, Subject, StudySession, Goal, Settings, BackupData } from '../types';
 import * as db from '../services/database';
-import { buildSeedSubjects, buildSeedTasks } from '../data/seed';
 import { useToast } from './ToastContext';
 
 interface AppDataContextValue {
@@ -64,17 +63,15 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     (async () => {
       setLoading(true);
-      const existingSubjects = await db.getSubjects();
-      if (existingSubjects.length === 0) {
-        const seedSubjects = buildSeedSubjects();
-        await db.bulkPutSubjects(seedSubjects);
-        const seedTasks = buildSeedTasks(seedSubjects);
-        await db.bulkPutTasks(seedTasks);
-      }
       await refreshAll();
       setLoading(false);
     })();
   }, [refreshAll]);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = settings.theme;
+    document.documentElement.style.colorScheme = settings.theme;
+  }, [settings.theme]);
 
   // Tasks
   const addTask: AppDataContextValue['addTask'] = useCallback(

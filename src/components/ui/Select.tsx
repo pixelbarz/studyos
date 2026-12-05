@@ -1,4 +1,4 @@
-import { forwardRef, type SelectHTMLAttributes } from 'react';
+import { forwardRef, useId, type SelectHTMLAttributes } from 'react';
 import { ChevronDown } from 'lucide-react';
 
 interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
@@ -7,17 +7,19 @@ interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
 
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(
   ({ label, id, className = '', children, ...rest }, ref) => {
+    const generatedId = useId();
+    const inputId = id ?? generatedId;
     return (
       <div className="flex flex-col gap-1.5">
         {label && (
-          <label htmlFor={id} className="text-xs font-medium text-slate-400">
+          <label htmlFor={inputId} className="text-xs font-medium text-slate-400">
             {label}
           </label>
         )}
         <div className="relative">
           <select
             ref={ref}
-            id={id}
+            id={inputId}
             className={`h-10 w-full appearance-none rounded-xl border border-slate-700 bg-slate-800/60 px-3 pr-9 text-sm text-slate-100 outline-none transition focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/50 ${className}`}
             {...rest}
           >

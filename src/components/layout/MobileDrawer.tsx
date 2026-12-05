@@ -32,8 +32,8 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
 
   return createPortal(
     <div className="fixed inset-0 z-50 md:hidden">
-      <div className="absolute inset-0 bg-slate-950/70 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
-      <div className="absolute inset-y-0 left-0 flex w-64 flex-col border-r border-slate-800 bg-slate-950 px-3 py-5 animate-in slide-in-from-left" style={{ animationDuration: '200ms' }}>
+      <div className="absolute inset-0 bg-[#25342b]/50" onClick={onClose} aria-hidden="true" />
+      <div className="absolute inset-y-0 left-0 flex w-64 max-w-[85vw] flex-col border-r border-slate-800 bg-slate-950 px-3 py-5 animate-in slide-in-from-left" style={{ animationDuration: '200ms' }}>
         <div className="mb-6 flex items-center justify-between px-2">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-400">
@@ -45,7 +45,7 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
             <X size={18} />
           </button>
         </div>
-        <nav className="flex flex-1 flex-col gap-1">
+        <nav aria-label="Navegação principal" className="flex flex-1 flex-col gap-1">
           {NAV_ITEMS.map((item) => (
             <NavLink
               key={item.to}

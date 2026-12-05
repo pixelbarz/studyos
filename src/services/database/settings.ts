@@ -3,6 +3,7 @@ import type { Settings } from '../../types';
 
 export const DEFAULT_SETTINGS: Settings = {
   id: 'settings',
+  theme: 'light',
   pomodoroFocus: 25,
   pomodoroShortBreak: 5,
   pomodoroLongBreak: 15,
@@ -14,7 +15,7 @@ export const DEFAULT_SETTINGS: Settings = {
 export async function getSettings(): Promise<Settings> {
   const db = await getDB();
   const settings = await db.get('settings', 'settings');
-  return settings ?? DEFAULT_SETTINGS;
+  return { ...DEFAULT_SETTINGS, ...settings };
 }
 
 export async function updateSettings(changes: Partial<Settings>): Promise<Settings> {

@@ -11,7 +11,7 @@ const NAV_ITEMS = [
 
 export function MobileNav() {
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-around border-t border-slate-800/80 bg-slate-950/95 px-1 py-2 backdrop-blur-md md:hidden">
+    <nav aria-label="Navegação rápida" className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-around border-t border-slate-800/80 bg-slate-900 px-1 py-2 md:hidden">
       {NAV_ITEMS.map((item) => (
         <NavLink
           key={item.to}

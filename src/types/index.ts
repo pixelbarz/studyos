@@ -47,6 +47,7 @@ export interface Goal {
 
 export interface Settings {
   id: 'settings';
+  theme: 'light' | 'dark';
   pomodoroFocus: number; // minutes
   pomodoroShortBreak: number;
   pomodoroLongBreak: number;
